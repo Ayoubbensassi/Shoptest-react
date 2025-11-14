@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables for Pink Theme */
+:root {
+  --pink-primary: #FFE6EA;
+  --pink-secondary: #FFB3C1;
+  --pink-light: #FFF5F7;
+  --pink-dark: #E6B3C0;
+  --pink-rose: #FFCCD5;
+  --pink-hot: #FF99AA;
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 230, 234, 0.3);
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #FFE6EA 0%, #FFB3C1 25%, #FF99AA 50%, #E6B3C0 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Base Class */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.glass-pink {
+  background: rgba(255, 230, 234, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 230, 234, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(255, 230, 234, 0.25);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-pink {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 230, 234, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 230, 234, 0); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-pink {
+  animation: pulse-pink 2s infinite;
+}
+
+.animate-gradient {
+  background: linear-gradient(-45deg, #FFE6EA, #FFB3C1, #FF99AA, #E6B3C0);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Hover Effects */
+.hover-glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}
+
+.hover-pink:hover {
+  background: rgba(255, 230, 234, 0.25);
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}

@@ -1,0 +1,8 @@
+/* App-specific styles - most styling is now in index.css */
+.logo {
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #ec4899aa);
+}
